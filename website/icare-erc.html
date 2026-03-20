@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iCARE-ERC Form - GED0001 Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Complete Layout Rehaul for Documents/Photos */
+        body {
+            display: block !important;
+            padding: 4rem 0 !important;
+        }
+        .container {
+            width: 85% !important; 
+            max-width: 1200px !important;
+            margin: 0 auto !important;
+        }
+        .profile-section {
+            width: 100% !important;
+            align-items: stretch !important;
+            display: block !important;
+        }
+        .gallery-section {
+            width: 100% !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 2rem;
+        }
+    </style>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="container">
+        <a href="index.html" class="back-link">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+            Back to Home
+        </a>
+        
+        <header class="portfolio-header">
+            <h1>iCARE-ERC Form</h1>
+            <p class="subtitle">View your pictures/files for the iCARE-ERC Form</p>
+        </header>
+
+        <section class="profile-section">
+            <div class="gallery-section">
+                
+                <!-- ========================================================= -->
+                <!-- HARDCODE YOUR PICTURES AND FILES HERE  -->
+                <!-- Uncomment the examples below and change the src/href paths -->
+                <!-- ========================================================= -->
+
+                <!-- Listening Activities -->
+                <div style="background: var(--card-bg); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--card-border); text-align: center;">
+                    <h2 style="margin-bottom: 2rem; color: var(--accent); text-align: center; font-size: 1.8rem;">Listening Activities</h2>
+                    
+                    <h3 style="margin-bottom: 1rem; color: var(--text-primary); text-align: center;">Activity 1</h3>
+                    <button class="view-btn" onclick="openLightbox('assets/images/listening1.jpg')">
+                        <ion-icon name="image-outline"></ion-icon> View Activity 1
+                    </button>
+                    
+                    <h3 style="margin-bottom: 1rem; color: var(--text-primary); text-align: center; margin-top: 2rem;">Activity 2</h3>
+                    <button class="view-btn" onclick="openLightbox('assets/images/listening2.jpg')">
+                        <ion-icon name="image-outline"></ion-icon> View Activity 2
+                    </button>
+
+                    <h3 style="margin-bottom: 1rem; color: var(--text-primary); text-align: center; margin-top: 2rem;">Activity 3</h3>
+                    <button class="view-btn" onclick="openLightbox('assets/images/listening3.jpg')">
+                        <ion-icon name="image-outline"></ion-icon> View Activity 3
+                    </button>
+                </div>
+
+                <!-- Reading Activities -->
+                <div style="background: var(--card-bg); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--card-border); text-align: center;">
+                    <h2 style="margin-bottom: 2rem; color: var(--accent); text-align: center; font-size: 1.8rem;">Reading Activities</h2>
+                    
+                    <h3 style="margin-bottom: 1rem; color: var(--text-primary); text-align: center;">Activity 1</h3>
+                    <button class="view-btn" onclick="openLightbox('assets/images/reading1.jpg')">
+                        <ion-icon name="image-outline"></ion-icon> View Activity 1
+                    </button>
+                    
+                    <h3 style="margin-bottom: 1rem; color: var(--text-primary); text-align: center; margin-top: 2rem;">Activity 2</h3>
+                    <button class="view-btn" onclick="openLightbox('assets/images/reading2.jpg')">
+                        <ion-icon name="image-outline"></ion-icon> View Activity 2
+                    </button>
+
+                    <h3 style="margin-bottom: 1rem; color: var(--text-primary); text-align: center; margin-top: 2rem;">Activity 3</h3>
+                    <button class="view-btn" onclick="openLightbox('assets/images/reading3.jpg')">
+                        <ion-icon name="image-outline"></ion-icon> View Activity 3
+                    </button>
+                </div>
+
+                <!-- Movie Activities -->
+                <div style="background: var(--card-bg); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--card-border); text-align: center;">
+                    <h2 style="margin-bottom: 2rem; color: var(--accent); text-align: center; font-size: 1.8rem;">Movie Activities</h2>
+                    
+                    <h3 style="margin-bottom: 1rem; color: var(--text-primary); text-align: center;">Activity 1</h3>
+                    <button class="view-btn" onclick="openLightbox('assets/images/movie1.jpg')">
+                        <ion-icon name="image-outline"></ion-icon> View Activity 1
+                    </button>
+                    
+                    <h3 style="margin-bottom: 1rem; color: var(--text-primary); text-align: center; margin-top: 2rem;">Activity 2</h3>
+                    <button class="view-btn" onclick="openLightbox('assets/images/movie2.jpg')">
+                        <ion-icon name="image-outline"></ion-icon> View Activity 2
+                    </button>
+                </div>
+                
+            </div>
+        </section>
+    </div>
+    <!-- Lightbox Modal Container -->
+    <div id="lightbox" class="lightbox-modal" onclick="closeLightbox(event)">
+        <button class="lightbox-close" onclick="document.getElementById('lightbox').classList.remove('active')">
+            <ion-icon name="close-outline"></ion-icon>
+        </button>
+        <img id="lightbox-img" class="lightbox-img" src="" alt="Zoomed Document">
+    </div>
+
+    <!-- Lightbox JS -->
+    <script>
+        function openLightbox(src, rotate = false) {
+            const modal = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            if (rotate) {
+                img.classList.add('rotated');
+            } else {
+                img.classList.remove('rotated');
+            }
+            modal.classList.add('active');
+        }
+        function closeLightbox(e) {
+            if (e.target.id === 'lightbox' || e.target.closest('.lightbox-close')) {
+                document.getElementById('lightbox').classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
